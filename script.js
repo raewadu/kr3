@@ -75,6 +75,7 @@ const productsContainer = document.querySelector('.products');
 const basketContainer = document.querySelector('.basket-items');
 const basketTotal = document.querySelector('.total-price');
 const buyButton = document.querySelector('.buy-btn');
+const basketCount = document.querySelector('.basket-count');
 function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
 }
@@ -111,6 +112,21 @@ function renderProducts() {
     });
 }
 
+function updateTotal() {
+    if (!basketTotal) return;
+
+    const cart = getCart();
+    let total = 0;
+    let amount = 0;
+
+    cart.forEach(product => {
+        total += product.price;
+        amount++;
+    });
+    basketCount.textContent = amount;
+    basketTotal.textContent = total + "$";
+}
+
 function renderCart() {
     if (!basketContainer) return;
     basketContainer.innerHTML = "";
@@ -129,18 +145,7 @@ function renderCart() {
     });
     updateTotal();
 }
-function updateTotal() {
-    if (!basketTotal) return;
 
-    const cart = getCart();
-    let total = 0;
-
-    cart.forEach(product => {
-        total += product.price;
-    });
-
-    basketTotal.textContent = total + "$";
-}
 
 if (productsContainer) {
     renderProducts();
